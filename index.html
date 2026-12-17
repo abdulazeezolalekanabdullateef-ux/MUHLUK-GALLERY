@@ -44,7 +44,7 @@
 <div><div class="eyebrow">About the studio</div><h2>Thoughtful design.<br><em style="color:var(--gold2)">Purposeful results.</em></h2><p>MUHLUK GALLERY is the creative showcase of MUHLUK Official, created under MUHLUK SOFTWARE AND WEBSITE BUILDING. We bring ideas to life through clear, polished and purposeful visual communication.</p><p>Need a design for your brand, event, business or next big idea? Tell us what you have in mind and request a quotation through MUHLUK Digital Solutions.</p><a class="btn outline" href="#contact">Work With Us</a></div>
 <div class="about-stamp"><div class="stamp-inner"><strong>MUHLUK</strong><small>CREATIVE STUDIO · EST. WITH PURPOSE</small></div></div>
 </div></section>
-<section class="cta" id="contact"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Let's create something meaningful.</h2><p>Share your idea and get a quotation through MUHLUK Digital Solutions. No public prices — each project is discussed according to its needs.</p><a class="btn" href="https://muhluk-solution.vercel.app/" target="_blank" rel="noopener">Visit MUHLUK Digital Solutions ↗</a><p style="margin-top:18px;font-size:12px">Email: <a href="mailto:muhluk2000@outlook.com" style="color:var(--gold2)">muhluk2000@outlook.com</a></p></div></section>
+<section class="cta" id="contact"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Let's create something meaningful.</h2><p>Share your idea and get a quotation through MUHLUK Digital Solutions. No public prices — each project is discussed according to its needs.</p><a class="btn" href="https://muhluk-official.vercel.app/" target="_blank" rel="noopener">Visit MUHLUK Digital Solutions ↗</a><p style="margin-top:18px;font-size:12px">Email: <a href="mailto:muhluk2000@outlook.com" style="color:var(--gold2)">muhluk2000@outlook.com</a></p></div></section>
 </main>
 <section class="admin hidden" id="adminView"><div class="wrap">
 <div class="eyebrow">Owner workspace</div><h1 style="font:600 42px var(--serif);margin:8px 0">Gallery Admin</h1><p style="color:var(--muted)">Manage your designs, categories and publication status.</p>
@@ -59,12 +59,12 @@
 <div class="admin-panel"><h2 style="font:23px var(--serif)">Add a category</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="field" id="newCategory" placeholder="Category name"><button class="btn small" id="addCategoryBtn">Add Category</button></div><div class="status" id="categoryStatus"></div></div>
 </div></div></section>
 <footer><div class="wrap foot"><div><strong>MUHLUK GALLERY</strong><br>Created by MUHLUK Official</div><div>MUHLUK SOFTWARE AND WEBSITE BUILDING<br>© <span id="year"></span> All rights reserved.</div><div><a href="mailto:muhluk2000@outlook.com">muhluk2000@outlook.com</a></div></div></footer>
-<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Design details"><div class="modal-box"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="detail-layout"><div class="detail-image" id="detailImage"></div><div class="detail-copy"><div class="eyebrow" id="detailCategory"></div><h2 id="detailTitle"></h2><p id="detailDescription"></p><div id="detailTags"></div><div style="margin-top:28px"><a class="btn" id="quoteLink" href="https://muhluk-solution.vercel.app/" target="_blank" rel="noopener">Get Something Like This ↗</a></div><p style="font-size:11px;margin-top:16px">Your request will continue through MUHLUK Digital Solutions.</p></div></div></div></div>
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Design details"><div class="modal-box"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="detail-layout"><div class="detail-image" id="detailImage"></div><div class="detail-copy"><div class="eyebrow" id="detailCategory"></div><h2 id="detailTitle"></h2><p id="detailDescription"></p><div id="detailTags"></div><div style="margin-top:28px"><a class="btn" id="quoteLink" href="https://muhluk-official.vercel.app/" target="_blank" rel="noopener">Get Something Like This ↗</a></div><p style="font-size:11px;margin-top:16px">Your request will continue through MUHLUK Digital Solutions.</p></div></div></div></div>
 <script>
 (() => {
 const SUPABASE_URL = "https://zwbdldevffgvsybnklvk.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xkA-iCYk9ykIccVFHD3O0A_RGiZwHee";
-const BUSINESS_URL = "https://muhluk-solution.vercel.app/";
+const BUSINESS_URL = "https://muhluk-official.vercel.app/";
 const sb = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 const state = { designs: [], categories: [], page: 0, pageSize: 12, selected: null, session: null };
