@@ -1,38 +1,47 @@
-# MUHLUK Digital Solutions — Vercel package
+# MUHLUK GALLERY
 
-This package adapts the existing MUHLUK Digital Solutions website to Vercel while keeping the existing Supabase project. It contains no Cloudflare Pages Functions or Turnstile integration. The homepage includes a subtle navy/cyan circuit-light background.
+A separate, Vercel-ready gallery site for MUHLUK Official, connected to the existing MUHLUK Digital Solutions Supabase project.
 
-## Preserved backend
+## Included
+- Luxury black-and-gold responsive public gallery
+- Search and category filtering
+- Design detail modal and quotation hand-off link
+- Owner admin sign-in using existing Supabase Auth
+- Admin check through the existing `public.is_site_admin()` RPC
+- Upload originals to a private bucket and watermarked JPEG previews to a public bucket
+- Draft/publish/unpublish/delete controls and category creation
+- Additive SQL for `gallery_*` tables and two new storage buckets
 
-- Supabase project URL: `https://dbmoqlmgwnnimrkykhpo.supabase.co`
-- Existing Auth users, database tables, storage buckets and files remain in the same Supabase project.
-- Existing owner account is checked through `public.is_site_admin()` and `public.site_admins`; public signups do not receive admin rights.
-- Customer enquiries are submitted to the Vercel `/api/enquiries` function. It validates the Supabase access token, then calls the existing service-role-only `create_customer_enquiry` RPC.
-- Quotations retain their `enquiry_id` relationship and are also displayed inside the customer's message conversation. Quote acceptance/decline posts a conversation update and accepted quotes create orders.
+## Supabase project configuration
+The browser client is configured with:
+- Project URL: `https://dbmoqlmgwnnimrkykhpo.supabase.co`
+- Publishable key: supplied by the project owner; it is designed for browser use.
 
-## Before deployment
+Never place the Supabase service-role key in this project or in browser code.
 
-1. Open `index.html` and replace `PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE` with the **publishable** key from the existing Supabase project. Do not use a service-role key here.
-2. In Vercel Project Settings → Environment Variables, add these for Production (and Preview only if you plan to test previews):
-   - `SUPABASE_URL` = `https://dbmoqlmgwnnimrkykhpo.supabase.co`
-   - `SUPABASE_ANON_KEY` = the same Supabase publishable/anon key used by the browser
-   - `SUPABASE_SERVICE_ROLE_KEY` = the Supabase service-role secret (server-side only)
-3. Never put `SUPABASE_SERVICE_ROLE_KEY` in `index.html`, Git, or any `NEXT_PUBLIC_` variable.
-4. Deploy the contents of this folder to Vercel. Vercel detects `api/enquiries.js` as a serverless function.
-5. In Supabase → Authentication → URL Configuration, add the deployed Vercel URL to the allowed redirect URLs and set the Site URL as appropriate.
-6. Test sign-up/sign-in, customer enquiry, owner reply, quote creation, quote accept/decline, order creation, payment-proof upload, and private delivery download with a separate test customer account before announcing the site.
+## Setup (do these in order)
+1. In the existing Supabase project, open SQL Editor.
+2. Review `database/01-gallery-additive-setup.sql`. Confirm `public.is_site_admin()` exists and returns a boolean for the current signed-in owner. Then run this gallery-only SQL.
+3. Confirm the new `gallery-originals` bucket is private and `gallery-previews` is public. The SQL adds policies that restrict writes to `public.is_site_admin()`.
+4. Deploy this folder as a new Vercel project. Do not replace the existing MUHLUK Digital Solutions project.
+5. Test public browsing while signed out.
+6. Sign in to `/` and open Admin. Test with the existing owner account.
+7. Upload a test image, confirm its public preview visibly contains both watermark labels, publish it, and test the quotation link.
 
-## Database migration
+## Important integration note
+The “Get Something Like This” link opens the current MUHLUK Digital Solutions site with these query parameters:
+`source=gallery`, `design_id`, `design_title`, and `design_slug`.
 
-`database/01-existing-project-migration-REFERENCE-ALREADY-APPLIED.sql` is included for reference only. The migration already ran successfully in the existing Supabase project. **Do not run it again.** No database reset or new Supabase project is required.
+The existing customer enquiry form must be updated to read these parameters and attach the selected design to the enquiry. This package does not modify the existing business site or its enquiry API. Until that integration is added and tested, the link opens the business website but the selected design may not automatically appear in the enquiry.
 
-## Honest limitations
+## Watermark and original-file handling
+The current first build generates a watermarked JPEG preview in the administrator's browser before uploading it. The original file is uploaded separately to the private bucket. The public gallery only reads `preview_url`; it never displays the original path.
 
-- The publishable key must be inserted before deployment.
-- The server-side service-role secret must be configured in Vercel before enquiries can be submitted.
-- This package has not yet been deployed or live-tested against your account. Automatic email notifications are not configured; payment verification remains manual.
-- This website uses the existing `customer-files` and `portfolio` storage buckets. Verify their current Storage policies and test uploads/downloads after deployment.
+For stronger production assurance, a later server-side image-processing endpoint should generate previews and validate image content rather than relying on browser-side processing alone.
 
-
-### Supabase browser configuration
-The static homepage loads its Supabase URL and publishable/anon key from `/api/config`, using `SUPABASE_URL` and `SUPABASE_ANON_KEY` configured in Vercel. The service-role key is used only by server-side API functions and must never be exposed in browser code or committed to Git. After changing Vercel environment variables, redeploy the project.
+## Not yet completed / not claimed
+- No live Supabase SQL has been run by this package.
+- No GitHub repository has been created or modified.
+- No Vercel deployment has been performed.
+- No live account, storage-policy, or end-to-end quotation test has been performed.
+- Existing business enquiry-form integration still needs to be added and tested.
